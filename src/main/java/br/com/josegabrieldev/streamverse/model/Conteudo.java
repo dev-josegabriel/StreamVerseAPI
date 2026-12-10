@@ -1,23 +1,35 @@
 package br.com.josegabrieldev.streamverse.model;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "tb_conteudo")
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class Conteudo {
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	private String titulo;
 
-	public Long getId() {
-		return id;
-	}
+	@Column(length = 1000)
+	private String descricao;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+	@Enumerated(EnumType.STRING)
+	private TipoConteudo tipo;
 
-	public String getTitulo() {
-		return titulo;
-	}
+	private String genero;
 
-	public void setTitulo(String titulo) {
-		this.titulo = titulo;
-	}
+	@Column(name = "url_capa")
+	private String urlCapa;
+
+	@Column(name = "url_banner")
+	private String urlBanner;
 }

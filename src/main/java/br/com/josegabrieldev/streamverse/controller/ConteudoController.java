@@ -1,45 +1,64 @@
 package br.com.josegabrieldev.streamverse.controller;
 
 import br.com.josegabrieldev.streamverse.model.Conteudo;
+import br.com.josegabrieldev.streamverse.service.ConteudoService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-// Conteudo
+import java.util.List;
 
 @RestController
 @RequestMapping("/conteudos")
+@RequiredArgsConstructor
 public class ConteudoController {
 
+	private final ConteudoService conteudoService;
+
 	@GetMapping
-	public String listar() {
-		return "Listando Conteúdo...";
+	public List<Conteudo> listarTodos() {
+		return conteudoService.listar();
 	}
 
 	@GetMapping("/{id}")
-	public String buscarPorId(@PathVariable Long id) {
+	public ResponseEntity<Conteudo> buscarPorId(@PathVariable Long id) {
 
-		if (id < 100) {
-			return "ID menor que 100";
-		} else {
-			return "Id igual a 100 ou maior";
+		Conteudo conteudo = conteudoService.buscarPorId(id);
+
+		if (conteudo == null) {
+			return ResponseEntity.notFound().build();
 		}
 
+		return ResponseEntity.ok(conteudo);
 	}
 
 	@PostMapping
-	public Conteudo cadastrar(@RequestBody Conteudo conteudo) {
-		return conteudo;
+	public ResponseEntity<Conteudo> cadastrar(@RequestBody Conteudo conteudo) {
+		Conteudo salvo = conteudoService.cadastrar(conteudo);
+		return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
 	}
 
 	@PutMapping("/{id}")
-	public String atualizar(@PathVariable Long id, @RequestBody Conteudo conteudo) {
+	public ResponseEntity<Conteudo> atualizar(@PathVariable Long id, @RequestBody Conteudo dados) {
+		Conteudo atualizado = conteudoService.atualizar(id, dados);
+		if (atualizado == null) {
+			return ResponseEntity.notFound().build();
+		}
 
-		String titulo = conteudo.getTitulo();
-		return "Alterando o conteúdo com ID: " + id + " para o título: " + titulo;
+		return ResponseEntity.ok(atualizado);
 	}
 
 	@DeleteMapping("/{id}")
-	public String  deletar(@PathVariable Long id) {
-		return "Deletando o conteúdo com ID: " + id;
+	public ResponseEntity<Void> deletar(@PathVariable Long id) {
+
+		boolean excluiu = conteudoService.deletar(id);
+
+		if (!excluiu) {
+			return ResponseEntity.notFound().build();
+		}
+
+		return ResponseEntity.noContent().build();
 	}
 
 }
