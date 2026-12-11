@@ -1,0 +1,757 @@
+/* A maquiagem do StreamVerse. Fundo escuro, verde-limão só como destaque.
+   A cor de destaque pode ser trocada em js/config.js. */
+
+:root {
+  --fundo: #111214;
+  --cartao: #1b1c1f;
+  --cartao-claro: #26272b;
+  --linha: rgba(243, 242, 238, 0.12);
+  --texto: #f3f2ee;
+  --apagado: #a1a3aa;
+  --destaque: #c6f135;
+  --perigo: #ff6b5e;
+  --fonte-texto: "Sora", system-ui, sans-serif;
+  --fonte-titulo: "DM Sans", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Garante que o atributo hidden esconda mesmo, inclusive botões. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+.largura {
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+/* ===== Topo ===== */
+
+.topo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent);
+}
+
+.topo.fixo {
+  position: static;
+  background: none;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.marca .icone {
+  color: var(--destaque);
+  font-size: 18px;
+}
+
+.menu {
+  display: flex;
+  gap: 30px;
+  margin-right: auto;
+  font-size: 13px;
+}
+
+.menu a {
+  position: relative;
+  color: var(--apagado);
+  transition: color 0.2s;
+}
+
+.menu a:hover,
+.menu a.ativo {
+  color: var(--texto);
+}
+
+.menu a.ativo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 18px;
+  height: 2px;
+  background: var(--destaque);
+}
+
+/* ===== Botões ===== */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--destaque);
+  color: var(--fundo);
+  transition: filter 0.2s, background 0.2s;
+}
+
+.botao:hover {
+  filter: brightness(1.08);
+}
+
+.botao.secundario {
+  background: rgba(243, 242, 238, 0.12);
+  color: var(--texto);
+  backdrop-filter: blur(8px);
+}
+
+.botao.secundario:hover {
+  background: rgba(243, 242, 238, 0.2);
+}
+
+.botao.pequeno {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.botao.perigo {
+  background: transparent;
+  color: var(--perigo);
+  border: 1px solid rgba(255, 107, 94, 0.5);
+}
+
+/* ===== Hero ===== */
+
+.hero {
+  position: relative;
+  height: 730px;
+  max-height: 88vh;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  background-color: var(--cartao);
+  background-size: cover;
+  background-position: center top;
+}
+
+/* Escurece a esquerda (onde fica o texto) e o rodapé (onde entram as prateleiras). */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--fundo) 0%, transparent 45%),
+    linear-gradient(90deg, var(--fundo) 0%, rgba(17, 18, 20, 0.75) 25%, transparent 70%);
+}
+
+.hero-texto {
+  position: relative;
+  max-width: 560px;
+  padding-top: 40px;
+  animation: entrar 0.8s ease both;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.selo {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--destaque);
+}
+
+.hero h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 76px;
+  line-height: 0.98;
+  font-weight: 500;
+  margin: 20px 0 22px;
+}
+
+.hero p {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--apagado);
+  margin: 18px 0 30px;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--apagado);
+}
+
+/* ===== Prateleiras ===== */
+
+/* As prateleiras sobem um pouco sobre o rodapé do hero. */
+#prateleiras {
+  position: relative;
+  z-index: 2;
+  margin-top: -70px;
+  padding-bottom: 60px;
+}
+
+.prateleira {
+  margin-bottom: 38px;
+}
+
+.prateleira h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.fileira {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 60px) / 4);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.fileira::-webkit-scrollbar {
+  display: none;
+}
+
+.cartao {
+  display: block;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cartao .arte {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: var(--cartao);
+}
+
+.cartao .arte::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.45), transparent);
+}
+
+.cartao .arte img,
+.cartao .arte .sem-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+/* Enquanto a imagem não tem endereço, esconde o img (evita a borda do navegador)
+   e deixa o brilho do esqueleto no lugar. */
+.cartao .arte img:not([src]) {
+  visibility: hidden;
+}
+
+.cartao .arte:has(img:not([src])) {
+  background: linear-gradient(90deg, var(--cartao) 25%, var(--cartao-claro) 50%, var(--cartao) 75%);
+  background-size: 200% 100%;
+  animation: brilho 1.4s ease-in-out infinite;
+}
+
+.cartao:hover .arte img {
+  transform: scale(1.05);
+}
+
+.cartao h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cartao p {
+  font-size: 11px;
+  color: var(--apagado);
+  margin-top: 4px;
+}
+
+.sem-imagem {
+  background: linear-gradient(135deg, var(--cartao-claro), var(--cartao));
+}
+
+.generos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.generos a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-radius: 6px;
+  background: var(--cartao);
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.generos a::after {
+  content: "›";
+  color: var(--destaque);
+  font-size: 18px;
+}
+
+.generos a:hover {
+  background: var(--cartao-claro);
+}
+
+.aviso {
+  padding: 160px 5% 100px;
+  color: var(--apagado);
+}
+
+.aviso h1 {
+  font-family: var(--fonte-titulo);
+  color: var(--texto);
+  font-size: 30px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.aviso a {
+  color: var(--destaque);
+  text-decoration: underline;
+}
+
+/* ===== Player ===== */
+
+.pagina {
+  padding-top: 20px;
+  padding-bottom: 60px;
+}
+
+.caminho {
+  font-size: 12px;
+  color: var(--apagado);
+  margin-bottom: 18px;
+}
+
+.caminho a:hover {
+  color: var(--texto);
+}
+
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.player iframe,
+.player #youtube {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.player .aviso {
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  text-align: center;
+}
+
+/* Botão discreto, no estilo dos serviços de streaming: escuro, borda clara. */
+#pular-abertura {
+  position: absolute;
+  right: 24px;
+  bottom: 84px;
+  z-index: 2;
+  height: 40px;
+  padding: 0 20px;
+  background: rgba(17, 18, 20, 0.72);
+  color: var(--texto);
+  border: 1px solid rgba(243, 242, 238, 0.55);
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+#pular-abertura:hover {
+  filter: none;
+  background: var(--texto);
+  color: var(--fundo);
+  border-color: var(--texto);
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 30px 0 40px;
+}
+
+.info h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.info p {
+  color: var(--apagado);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 640px;
+  margin-top: 12px;
+}
+
+.episodios {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.episodios a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background 0.2s;
+}
+
+.episodios a:hover {
+  background: var(--cartao);
+}
+
+.episodios a.atual {
+  background: var(--cartao);
+  border-color: var(--destaque);
+}
+
+.episodios img {
+  width: 150px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+  background: var(--cartao-claro);
+}
+
+.episodios strong {
+  font-weight: 500;
+}
+
+.episodios small {
+  display: block;
+  margin-top: 4px;
+  color: var(--apagado);
+  font-size: 12px;
+}
+
+/* ===== Painel ===== */
+
+.painel h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.cabecalho-painel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--apagado);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--linha);
+}
+
+tbody tr:hover {
+  background: rgba(243, 242, 238, 0.03);
+}
+
+td img,
+td .sem-imagem {
+  width: 54px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.caixa {
+  margin-top: 36px;
+  padding: 24px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--cartao);
+}
+
+.caixa h2 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--apagado);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--linha);
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--destaque);
+  border-color: transparent;
+}
+
+dialog {
+  margin: auto;
+  width: min(560px, 92vw);
+  padding: 28px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--cartao);
+  color: var(--texto);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(3px);
+}
+
+dialog h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ===== Esqueleto (enquanto a API responde) ===== */
+
+.esqueleto {
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--cartao) 25%, var(--cartao-claro) 50%, var(--cartao) 75%);
+  background-size: 200% 100%;
+  animation: brilho 1.4s ease-in-out infinite;
+}
+
+@keyframes brilho {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.esqueleto.linha {
+  height: 12px;
+  width: 70%;
+  margin-top: 12px;
+}
+
+.esqueleto.curta {
+  width: 40%;
+}
+
+.esqueleto.titulo {
+  width: 140px;
+  height: 16px;
+  margin: 0 0 16px;
+}
+
+.esqueleto.bloco {
+  height: 140px;
+  width: 90%;
+  margin: 22px 0 10px;
+}
+
+.esqueleto.miniatura {
+  width: 150px;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.esqueleto.capa {
+  width: 54px;
+  aspect-ratio: 2 / 3;
+}
+
+.episodios li div:has(> .esqueleto.linha) {
+  flex: 1;
+}
+
+.hero-esqueleto {
+  background: none;
+}
+
+.hero-esqueleto .hero-texto {
+  width: 100%;
+  animation: none;
+}
+
+.prateleiras-esqueleto {
+  margin-top: -70px;
+  position: relative;
+}
+
+/* ===== Telas menores ===== */
+
+@media (max-width: 1100px) {
+  .hero h1 {
+    font-size: 60px;
+  }
+  .fileira {
+    grid-auto-columns: calc((100% - 40px) / 3);
+  }
+}
+
+@media (max-width: 700px) {
+  .topo {
+    height: 72px;
+    gap: 16px;
+  }
+  .marca {
+    font-size: 18px;
+  }
+  .menu {
+    gap: 14px;
+    font-size: 12px;
+  }
+  .hero {
+    height: 70vh;
+    min-height: 460px;
+  }
+  .hero h1 {
+    font-size: 40px;
+  }
+  .fileira {
+    grid-auto-columns: 72%;
+    gap: 12px;
+  }
+  .colunas {
+    grid-template-columns: 1fr;
+  }
+  .info {
+    flex-direction: column;
+  }
+  .episodios img {
+    width: 110px;
+  }
+  .esconder-celular {
+    display: none;
+  }
+}

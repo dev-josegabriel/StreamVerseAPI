@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo largura">
+    <a class="marca" href="index.html"><span class="icone">▶</span> <span id="nome-do-site">StreamVerse</span></a>
+    <nav class="menu">
+      <a href="index.html" id="menu-inicio">Início</a>
+      <a href="index.html?tipo=FILME" id="menu-FILME">Filmes</a>
+      <a href="index.html?tipo=SERIE" id="menu-SERIE">Séries</a>
+      <a href="index.html?tipo=ANIME" id="menu-ANIME">Animes</a>
+    </nav>
+    <a class="botao secundario pequeno" href="admin.html">Painel</a>
+  </header>
+
+  <main>
+    <section id="hero" class="hero largura" hidden>
+      <div class="hero-texto">
+        <span class="selo">Em destaque</span>
+        <h1 id="hero-titulo"></h1>
+        <div id="hero-etiquetas" class="etiquetas"></div>
+        <p id="hero-descricao"></p>
+        <a id="hero-assistir" class="botao">▶ Assistir</a>
+      </div>
+    </section>
+    <!-- Esqueleto: aparece enquanto a API responde e some quando os dados chegam. -->
+    <div id="esqueleto">
+      <section class="hero hero-esqueleto largura">
+        <div class="hero-texto">
+          <div class="esqueleto linha curta"></div>
+          <div class="esqueleto bloco"></div>
+          <div class="esqueleto linha"></div>
+          <div class="esqueleto linha"></div>
+        </div>
+      </section>
+      <div class="largura prateleiras-esqueleto">
+      <section class="prateleira">
+        <div class="esqueleto linha titulo"></div>
+        <div class="fileira">
+          <div class="cartao"><div class="arte esqueleto"></div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div>
+          <div class="cartao"><div class="arte esqueleto"></div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div>
+          <div class="cartao"><div class="arte esqueleto"></div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div>
+          <div class="cartao"><div class="arte esqueleto"></div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div>
+        </div>
+      </section>
+      <section class="prateleira">
+        <div class="esqueleto linha titulo"></div>
+        <div class="fileira">
+          <div class="cartao"><div class="arte esqueleto"></div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div>
+          <div class="cartao"><div class="arte esqueleto"></div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div>
+          <div class="cartao"><div class="arte esqueleto"></div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div>
+          <div class="cartao"><div class="arte esqueleto"></div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div>
+        </div>
+      </section>
+      </div>
+    </div>
+    <div id="prateleiras" class="largura"></div>
+  </main>
+
+  <script src="libs/axios.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

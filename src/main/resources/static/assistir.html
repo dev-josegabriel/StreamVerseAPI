@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo fixo largura">
+    <a class="marca" href="index.html"><span class="icone">▶</span> <span id="nome-do-site">StreamVerse</span></a>
+    <nav class="menu">
+      <a href="index.html">Início</a>
+      <a href="index.html?tipo=FILME">Filmes</a>
+      <a href="index.html?tipo=SERIE">Séries</a>
+      <a href="index.html?tipo=ANIME">Animes</a>
+    </nav>
+    <a class="botao secundario pequeno" href="admin.html">Painel</a>
+  </header>
+
+  <main class="pagina largura">
+    <p class="caminho"><a href="index.html">Início</a> / <span id="caminho"></span></p>
+
+    <div class="player">
+      <div id="youtube"></div>
+      <button id="pular-abertura" class="botao" hidden onclick="pularAbertura()">Pular abertura ›</button>
+    </div>
+
+    <div class="info">
+      <div>
+        <h1 id="titulo"></h1>
+        <div id="etiquetas" class="etiquetas"></div>
+        <p id="descricao"></p>
+      </div>
+      <button id="proximo" class="botao secundario" hidden onclick="irParaProximo()">Próximo episódio ›</button>
+    </div>
+
+    <section class="prateleira">
+      <h2>Episódios</h2>
+      <ol id="episodios" class="episodios">
+        <li><a><div class="esqueleto miniatura"></div><div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div></a></li>
+        <li><a><div class="esqueleto miniatura"></div><div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div></a></li>
+        <li><a><div class="esqueleto miniatura"></div><div><div class="esqueleto linha"></div><div class="esqueleto linha curta"></div></div></a></li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="libs/axios.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/assistir.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo fixo largura">
+    <a class="marca" href="index.html"><span class="icone">▶</span> <span id="nome-do-site">StreamVerse</span></a>
+    <nav class="menu">
+      <a href="index.html">Início</a>
+    </nav>
+    <a class="botao secundario pequeno" href="admin.html">Painel</a>
+  </header>
+
+  <main class="pagina painel largura">
+    <div class="cabecalho-painel">
+      <div>
+        <h1>Painel</h1>
+        <p id="total" class="etiquetas"></p>
+      </div>
+      <button class="botao" onclick="novoConteudo()">+ Novo conteúdo</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Capa</th>
+          <th>Título</th>
+          <th class="esconder-celular">Tipo</th>
+          <th class="esconder-celular">Gênero</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tabela">
+        <tr><td><div class="esqueleto capa"></div></td><td><div class="esqueleto linha"></div></td><td><div class="esqueleto linha curta"></div></td><td class="esconder-celular"><div class="esqueleto linha curta"></div></td><td></td></tr>
+        <tr><td><div class="esqueleto capa"></div></td><td><div class="esqueleto linha"></div></td><td><div class="esqueleto linha curta"></div></td><td class="esconder-celular"><div class="esqueleto linha curta"></div></td><td></td></tr>
+        <tr><td><div class="esqueleto capa"></div></td><td><div class="esqueleto linha"></div></td><td><div class="esqueleto linha curta"></div></td><td class="esconder-celular"><div class="esqueleto linha curta"></div></td><td></td></tr>
+        <tr><td><div class="esqueleto capa"></div></td><td><div class="esqueleto linha"></div></td><td><div class="esqueleto linha curta"></div></td><td class="esconder-celular"><div class="esqueleto linha curta"></div></td><td></td></tr>
+        <tr><td><div class="esqueleto capa"></div></td><td><div class="esqueleto linha"></div></td><td><div class="esqueleto linha curta"></div></td><td class="esconder-celular"><div class="esqueleto linha curta"></div></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <section id="secao-videos" class="caixa" hidden>
+      <h2 id="titulo-videos"></h2>
+      <table>
+        <tbody id="tabela-videos"></tbody>
+      </table>
+
+      <h2 id="titulo-form-video" style="margin-top: 24px">Novo vídeo</h2>
+      <form id="form-video">
+        <label>Título <input name="titulo" required></label>
+        <label>Link do YouTube <input name="urlYoutube" required placeholder="Cole o link como está no navegador"></label>
+        <div class="colunas">
+          <label>Temporada <input name="temporada" type="number" min="0"></label>
+          <label>Episódio <input name="numero" type="number" min="0"></label>
+          <label>Fim da abertura (segundos) <input name="fimAberturaSegundos" type="number" min="0"></label>
+        </div>
+        <div class="botoes">
+          <button type="button" class="botao secundario" onclick="limparFormVideo()">Limpar</button>
+          <button class="botao">Salvar vídeo</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="janela-conteudo">
+    <h2 id="titulo-janela"></h2>
+    <form id="form-conteudo">
+      <label>Título <input name="titulo" required></label>
+      <label>Descrição <textarea name="descricao" rows="3" maxlength="1000"></textarea></label>
+      <label>Tipo
+        <select name="tipo" required>
+          <option value="FILME">Filme</option>
+          <option value="SERIE">Série</option>
+          <option value="ANIME">Anime</option>
+        </select>
+      </label>
+      <label>Gênero <input name="genero" placeholder="Ex.: Aventura"></label>
+      <label>URL da capa (opcional) <input name="urlCapa" placeholder="Vazio: usa a miniatura do primeiro vídeo"></label>
+      <label>URL do banner (opcional) <input name="urlBanner"></label>
+      <div class="botoes">
+        <button type="button" class="botao secundario" onclick="fecharJanela()">Cancelar</button>
+        <button class="botao">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="libs/axios.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
